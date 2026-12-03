@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="CódigoLibre Academy: academia, laboratorios y tutor inteligente.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>CódigoLibre Academy</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">CL</div>
+        <div><strong>CódigoLibre</strong><small>ACADEMY 2.0</small></div>
+      </div>
+      <button class="nav-item active" data-view="home"><span>⌂</span> Inicio</button>
+      <button class="nav-item" data-view="academy"><span>▤</span> Academia</button>
+      <button class="nav-item" data-view="labs"><span>⌘</span> Laboratorios</button>
+      <button class="nav-item" data-view="tutor"><span>✧</span> Tutor inteligente</button>
+      <button class="nav-item" data-view="tools"><span>∑</span> Matemáticas y economía</button>
+      <button class="nav-item" data-view="library"><span>▣</span> Biblioteca</button>
+      <div class="sidebar-bottom">
+        <div class="offline-pill"><i></i><span id="connection-label">Preparando modo local</span></div>
+        <button class="nav-item" data-view="settings"><span>⚙</span> Configuración</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menu-toggle" aria-label="Abrir menú">☰</button>
+        <div><span class="eyebrow">TU ESPACIO DE APRENDIZAJE</span><h1 id="page-title">Inicio</h1></div>
+        <div class="top-actions"><span class="device-tag" id="device-tag">Modo adaptable</span><button class="avatar" title="Perfil local">CL</button></div>
+      </header>
+
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="hero-kicker">APRENDE · EXPERIMENTA · CREA</span>
+            <h2>Tu conocimiento.<br><em>Sin límites.</em></h2>
+            <p>Un espacio para aprender programación, ciencias, matemáticas y economía a tu propio ritmo.</p>
+            <button class="primary-btn" data-go="academy">Explorar academia <span>→</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="code-card"><span>01</span><code>def aprender():<br>&nbsp;&nbsp;crear()<br>&nbsp;&nbsp;practicar()<br>&nbsp;&nbsp;avanzar()</code><b>● ● ●</b></div></div>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">PANEL PERSONAL</span><h2>Continúa construyendo</h2></div><span class="muted" id="last-saved">Progreso guardado en este dispositivo</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon purple">▤</span><div><strong id="completed-count">0</strong><small>Lecciones completadas</small></div></article>
+          <article class="stat-card"><span class="stat-icon blue">⌘</span><div><strong id="projects-count">0</strong><small>Proyectos guardados</small></div></article>
+          <article class="stat-card"><span class="stat-icon green">◷</span><div><strong id="study-time">A tu ritmo</strong><small>Tiempo de aprendizaje</small></div></article>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">ACCESO RÁPIDO</span><h2>¿Qué quieres hacer hoy?</h2></div></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-go="labs"><span class="quick-icon blue">⌘</span><b>Programar</b><small>Abre un laboratorio de código</small><span class="card-arrow">↗</span></button>
+          <button class="quick-card" data-go="tutor"><span class="quick-icon purple">✧</span><b>Consultar al tutor</b><small>Resuelve dudas paso a paso</small><span class="card-arrow">↗</span></button>
+          <button class="quick-card" data-go="tools"><span class="quick-icon green">∑</span><b>Calcular y analizar</b><small>Herramientas matemáticas</small><span class="card-arrow">↗</span></button>
+          <button class="quick-card" data-go="library"><span class="quick-icon orange">▣</span><b>Investigar</b><small>Organiza tus recursos</small><span class="card-arrow">↗</span></button>
+        </div>
+      </section>
+
+      <section class="view" id="view-academy">
+        <div class="intro-panel"><span class="eyebrow">APRENDIZAJE LIBRE</span><h2>Aprende a tu manera.</h2><p>No hay rutas obligatorias. Elige una materia, explora sus fundamentos y avanza hasta donde quieras profundizar.</p></div>
+        <div class="course-grid" id="course-grid"></div>
+      </section>
+
+      <section class="view" id="view-labs">
+        <div class="section-heading"><div><span class="eyebrow">ENTORNO DE PRÁCTICA</span><h2>Laboratorios de programación</h2><p class="muted">Escribe, ejecuta y guarda tus experimentos.</p></div></div>
+        <div class="lab-toolbar"><label for="language-select">Lenguaje</label><select id="language-select"><option value="javascript">JavaScript</option><option value="python">Python (Pyodide)</option><option value="html">HTML</option><option value="css">CSS</option></select><input id="project-name" value="Mi primer proyecto" aria-label="Nombre del proyecto"><button class="secondary-btn" id="save-project">Guardar</button></div>
+        <div class="editor-layout">
+          <div class="editor-panel"><div class="editor-head"><span><i class="live-dot"></i> EDITOR</span><span id="editor-language">JAVASCRIPT</span></div><textarea id="code-editor" spellcheck="false" aria-label="Editor de código"></textarea><div class="editor-actions"><button class="primary-btn" id="run-code">▶ Ejecutar código</button><button class="secondary-btn" id="clear-output">Limpiar salida</button></div></div>
+          <div class="output-panel"><div class="editor-head"><span>CONSOLA / RESULTADO</span><span id="run-status">LISTO</span></div><pre id="code-output">La salida de tu programa aparecerá aquí.</pre><div class="output-note" id="python-note">Python utiliza Pyodide y puede necesitar conexión la primera vez para cargar el intérprete.</div></div>
+        </div>
+        <div class="saved-projects"><h3>Mis proyectos</h3><div id="project-list" class="project-list"><p class="muted">Todavía no has guardado proyectos.</p></div></div>
+      </section>
+
+      <section class="view" id="view-tutor">
+        <div class="tutor-layout">
+          <div class="tutor-intro"><span class="eyebrow">ASISTENTE DE APRENDIZAJE</span><h2>Pregunta. Comprende. Avanza.</h2><p>El tutor local puede orientar con explicaciones iniciales. La conexión a un modelo IA externo se habilita cuando se configure un servicio seguro.</p><div class="tutor-status"><span class="status-dot"></span><div><b id="tutor-mode">Tutor local disponible</b><small>Las respuestas locales no requieren conexión.</small></div></div></div>
+          <div class="chat-card"><div class="chat-head"><div class="tutor-avatar">✧</div><div><b>Tutor CódigoLibre</b><small>Modo de orientación</small></div><span class="local-tag">LOCAL</span></div><div class="chat-messages" id="chat-messages"><div class="message assistant">¡Hola! Soy tu tutor de aprendizaje. Cuéntame qué tema quieres comprender y te ayudaré a organizarlo paso a paso. Puedes preguntarme sobre programación, matemáticas, economía o ciencias.</div></div><form id="chat-form" class="chat-form"><input id="chat-input" placeholder="Escribe tu pregunta..." autocomplete="off" required><button class="primary-btn" aria-label="Enviar pregunta">↑</button></form></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-tools">
+        <div class="section-heading"><div><span class="eyebrow">CAJA DE HERRAMIENTAS</span><h2>Matemáticas y economía</h2><p class="muted">Calculadoras iniciales para practicar y comprobar resultados.</p></div></div>
+        <div class="tool-grid">
+          <article class="tool-card"><span class="tool-symbol purple">ƒ(x)</span><h3>Calculadora de funciones</h3><p>Evalúa una expresión numérica sencilla.</p><label>Expresión (usa x)</label><input id="function-expression" value="2*x + 5"><label>Valor de x</label><input id="function-x" type="number" value="3"><button class="primary-btn" id="calculate-function">Calcular</button><div class="result" id="function-result">Resultado: —</div></article>
+          <article class="tool-card"><span class="tool-symbol green">%</span><h3>Variación porcentual</h3><p>Calcula el cambio entre un valor inicial y uno final.</p><label>Valor inicial</label><input id="initial-value" type="number" value="100"><label>Valor final</label><input id="final-value" type="number" value="125"><button class="primary-btn" id="calculate-change">Calcular variación</button><div class="result" id="change-result">Resultado: —</div></article>
+          <article class="tool-card"><span class="tool-symbol blue">∑</span><h3>Estadística descriptiva</h3><p>Media, mínimo y máximo de una lista numérica.</p><label>Datos separados por comas</label><input id="stat-values" value="12, 15, 18, 20, 25"><button class="primary-btn" id="calculate-stats">Analizar datos</button><div class="result" id="stats-result">Resultados: —</div></article>
+        </div>
+        <p class="disclaimer">Estas herramientas son auxiliares de aprendizaje. Verifica los procedimientos y supuestos antes de utilizar resultados en trabajos académicos o decisiones reales.</p>
+      </section>
+
+      <section class="view" id="view-library">
+        <div class="intro-panel"><span class="eyebrow">CENTRO DE RECURSOS</span><h2>Tu biblioteca académica</h2><p>Organiza enlaces, apuntes y materiales de investigación en un solo lugar. Los recursos que agregues se guardarán en este dispositivo.</p></div>
+        <form id="resource-form" class="resource-form"><input id="resource-title" placeholder="Nombre del recurso" required><input id="resource-url" type="url" placeholder="Enlace (https://...)" required><select id="resource-category"><option>Programación</option><option>Matemáticas</option><option>Economía</option><option>Ciencias</option><option>Investigación</option><option>Otros</option></select><button class="primary-btn">Agregar recurso</button></form>
+        <div id="resource-list" class="resource-list"><p class="muted">Tu biblioteca está lista para recibir recursos.</p></div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="section-heading"><div><span class="eyebrow">PREFERENCIAS</span><h2>Configuración</h2><p class="muted">Ajustes de esta instalación de CódigoLibre Academy.</p></div></div>
+        <div class="settings-card"><h3>Rendimiento</h3><p>El modo adaptable mantiene la interfaz ligera y ajusta la distribución al tamaño de pantalla.</p><label class="setting-row"><span><b>Modo ligero</b><small>Reduce animaciones y efectos visuales.</small></span><input type="checkbox" id="lite-mode"></label><label class="setting-row"><span><b>Guardar datos localmente</b><small>Proyectos, recursos y progreso se guardan en este navegador.</small></span><input type="checkbox" checked disabled></label></div>
+        <div class="settings-card"><h3>Tutor IA conectado</h3><p>Para activar un modelo externo se necesita un servicio intermediario propio. No coloques claves secretas de IA directamente en esta aplicación pública.</p><label>Dirección de tu servicio seguro (opcional)</label><input id="ai-endpoint" type="url" placeholder="https://tu-servidor.example/api/chat"><button class="secondary-btn" id="save-endpoint">Guardar configuración</button><div class="inline-note" id="endpoint-status">Actualmente está activo el tutor local.</div></div>
+        <div class="settings-card"><h3>Datos de la aplicación</h3><button class="secondary-btn" id="export-data">Exportar mis datos</button><label class="secondary-btn import-label" for="import-data">Importar copia JSON</label><input id="import-data" type="file" accept="application/json" hidden><button class="danger-btn" id="reset-data">Restablecer datos locales</button><p class="muted small">Exporta una copia antes de restablecer. La importación reemplaza los datos actuales de este navegador.</p></div>
+        <div class="version">CódigoLibre Academy 2.0 · PWA · Construcción inicial</div>
+      </section>
+
+      <footer class="footer">CÓDIGOLIBRE ACADEMY <span>Aprender es construir posibilidades.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+                                                                                                                                                                                                                                         </html>
